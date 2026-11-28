@@ -509,6 +509,7 @@ a:focus-visible {
 
 /* Journey table */
 .table-wrap {
+  width: 100%;
   max-width: 62rem;
   margin: 0 auto;
   overflow-x: auto;          /* scrolls sideways on small screens */
@@ -907,6 +908,36 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 }
 .sitemap-sub li::marker { color: var(--gold); font-size: 0.8em; }
 
+/* ---------- Text formatting: bold, underline, colour, sup/sub, pre ---------- */
+strong { font-weight: 600; color: var(--navy); }
+em { font-style: italic; }
+u { text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.text-gold { color: var(--gold-deep); font-weight: 600; }
+sup, sub { font-size: 0.7em; line-height: 0; }
+
+.quick-title {
+  max-width: 62rem;
+  margin: 3rem auto 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.quick-card {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;                 /* scrolls sideways on small screens */
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #fff;
+  background: var(--navy);
+  border-left: 4px solid var(--gold);
+}
+.quick-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
 /* ---------- 7. Buttons ---------- */
 .btn {
   display: inline-block;
@@ -1094,35 +1125,6 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .to-top:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
 .to-top:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 
-/* Music button (bottom right, above the back-to-top button) */
-.music-btn {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 5.25rem;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 1rem;
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-  background: var(--navy);
-  border: 2px solid var(--gold);
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(15, 31, 61, 0.3);
-}
-.music-btn[hidden] { display: none; }
-.music-btn:hover { background: var(--gold); color: var(--navy); }
-.music-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.music-btn[aria-pressed="true"] > span:first-child { display: inline-block; animation: bob 1s ease-in-out infinite; }
-
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-
 /* Scroll reveal: only active when JavaScript adds the .reveal class */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
@@ -1153,11 +1155,11 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
   .timeline > li { grid-template-columns: 1fr; gap: 0.5rem; }
   .year { font-size: 2.6rem; }
 
-  .exp-card { grid-template-columns: 1fr; }
+  .exp-card { grid-template-columns: minmax(0, 1fr); }
   .exp-card:nth-child(even) .exp-photo { order: 0; }
   .exp-body { padding: 1.5rem 1.25rem; }
 
-  .ach-grid { grid-template-columns: 1fr; max-width: 26rem; }
+  .ach-grid { grid-template-columns: minmax(0, 1fr); max-width: 26rem; }
 
   .section { padding: 5rem 0 3.5rem; }
   .glance { padding: 1.25rem; }
@@ -1177,5 +1179,4 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
   .hero-banner, .glance, .brand-mark, .page-hero h1, .thumb, .toast { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .explore-card, .to-top { transition: none; }
-  .music-btn[aria-pressed="true"] > span:first-child { animation: none; }
 }
