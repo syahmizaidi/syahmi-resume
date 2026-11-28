@@ -61,24 +61,14 @@
 
   <main id="main">
 
-    <!-- ===== HERO (banner image with clickable image map) ===== -->
+    <!-- ===== HERO (banner image only, not clickable) ===== -->
     <section class="hero" id="home" aria-label="Introduction">
       <h1 class="visually-hidden">Muhammad Syahmi</h1>
 
-      <!-- usemap links this picture to the <map> below -->
-      <img class="hero-banner" src="images/banner.png" usemap="#bannermap"
+      <img class="hero-banner" src="images/banner.png"
            alt="Personal Resume: Muhammad Syahmi, Faculty of Information Science, Diploma in Information Management (SI110). Life isn't about finding yourself, life is about creating yourself."
            width="1024" height="336">
-
-      <!-- Image map: coordinates are for a 1024 x 336 picture; js/script.js rescales them on any screen size -->
-      <map name="bannermap" id="bannermap">
-        <area shape="rect" coords="100,30,315,336" href="biodata.html" alt="Portrait: go to my biodata page" title="Biodata">
-        <area shape="rect" coords="300,115,770,225" href="education.html" alt="Name and programme: go to my education page" title="Education">
-        <area shape="rect" coords="780,30,1024,336" href="#achievements" alt="Awards photo: jump to my achievements" title="Achievements">
-        <area shape="rect" coords="320,280,770,325" href="#contact" alt="Quote: jump to contact details" title="Contact">
-      </map>
     </section>
-    <p class="map-hint">Tip: click the portrait, the name or the photo on the banner to jump to another page or section.</p>
 
     <!-- ===== AT A GLANCE BAR ===== -->
     <div class="container">
