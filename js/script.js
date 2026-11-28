@@ -7,6 +7,7 @@
    5. Scroll reveal animation
    6. Responsive image map (home page)
    7. Sitemap search
+   8. Background music auto-play
    ========================================================== */
 (function () {
   'use strict';
@@ -171,6 +172,16 @@
       });
 
       status.textContent = query ? found + ' page(s) found' : '';
+    });
+  }
+
+  /* ---------- 8. Background music auto-play ---------- */
+  var bgMusic = document.getElementById('bg-music');
+  if (bgMusic) {
+    bgMusic.play().catch(function () {
+      document.addEventListener('click', function () {
+        bgMusic.play();
+      }, { once: true });
     });
   }
 })();
