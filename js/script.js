@@ -5,9 +5,8 @@
    3. Back-to-top button
    4. Text size and high-contrast options
    5. Scroll reveal animation
-   6. Responsive image map (home page)
-   7. Sitemap search
-   8. Background music (starts by itself, loops, on/off button, resumes between pages)
+   6. Sitemap search
+   7. Background music (starts by itself, loops, on/off button, resumes between pages)
    ========================================================== */
 (function () {
   'use strict';
@@ -120,33 +119,7 @@
     });
   }
 
-  /* ---------- 6. Responsive image map ---------- */
-  var banner = document.querySelector('img[usemap="#bannermap"]');
-  var map = document.getElementById('bannermap');
-  if (banner && map) {
-    var areas = map.querySelectorAll('area');
-    var BASE_WIDTH = 1024;                      /* width the coordinates were written for */
-
-    areas.forEach(function (area) {
-      area.setAttribute('data-coords', area.getAttribute('coords'));
-    });
-
-    var scaleMap = function () {
-      var ratio = banner.clientWidth / BASE_WIDTH;
-      areas.forEach(function (area) {
-        var scaled = area.getAttribute('data-coords').split(',').map(function (n) {
-          return Math.round(Number(n) * ratio);
-        });
-        area.setAttribute('coords', scaled.join(','));
-      });
-    };
-
-    banner.addEventListener('load', scaleMap);
-    window.addEventListener('resize', scaleMap);
-    scaleMap();
-  }
-
-  /* ---------- 7. Sitemap search ---------- */
+  /* ---------- 6. Sitemap search ---------- */
   var searchBox = document.getElementById('sitemap-search');
   var status = document.getElementById('sitemap-status');
   if (searchBox) {
@@ -175,7 +148,7 @@
     });
   }
 
-  /* ---------- 8. Background music ---------- */
+  /* ---------- 7. Background music ---------- */
   /* The song tries to start by itself on every page and loops forever.
      Browsers stop the sound when you open another page and block it again until the visitor
      taps, clicks or presses a key, so the button shows "Tap to play music" and the song also
