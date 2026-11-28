@@ -796,15 +796,7 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .exp-body ul { padding-left: 1.4rem; list-style-type: "\25C6  "; }
 .exp-body li::marker { color: var(--gold); font-size: 0.8em; }
 
-/* Home page: banner hint and explore cards */
-.map-hint {
-  margin: 0.75rem auto 0;
-  padding: 0 1.5rem;
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
+/* Home page: explore cards */
 .explore-grid {
   list-style: none;
   max-width: 62rem;
