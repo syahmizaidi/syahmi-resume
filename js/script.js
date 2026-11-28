@@ -178,10 +178,19 @@
   /* ---------- 8. Background music auto-play ---------- */
   var bgMusic = document.getElementById('bg-music');
   if (bgMusic) {
-    bgMusic.play().catch(function () {
-      document.addEventListener('click', function () {
-        bgMusic.play();
-      }, { once: true });
+    bgMusic.volume = 0.5;
+
+    var startMusic = function () {
+      bgMusic.play().then(function () {
+        ['click', 'touchstart', 'keydown'].forEach(function (evt) {
+          document.removeEventListener(evt, startMusic);
+        });
+      }).catch(function () { /* Wait for next user interaction */ });
+    };
+
+    startMusic();
+    ['click', 'touchstart', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, startMusic, { passive: true });
     });
   }
 })();
