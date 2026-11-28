@@ -100,6 +100,14 @@
             </table>
           </div>
         </div>
+
+        <!-- Preformatted text: <pre> keeps the spaces and line breaks exactly as typed -->
+        <h3 class="quick-title">Quick profile</h3>
+        <pre class="quick-card" tabindex="0" aria-label="Quick profile">Name       : Muhammad Syahmi Bin Zaidi
+Programme  : Diploma in Information Management (SI110)
+University : Universiti Teknologi MARA (UiTM)
+Motto      : Life isn't about finding yourself,
+             life is about creating yourself.</pre>
       </div>
     </section>
 
@@ -223,13 +231,10 @@
     </div>
   </footer>
 
-  <!-- Background music: plays on every page and loops. Put your song at audio/song.mp3 -->
+  <!-- Background music: starts by itself on every page and loops. Put your song at audio/song.mp3 -->
   <audio id="bg-music" loop preload="auto">
     <source src="audio/song.mp3" type="audio/mpeg">
   </audio>
-  <button type="button" class="music-btn" id="music-toggle" aria-pressed="false" hidden>
-    <span aria-hidden="true">&#9834;</span> <span id="music-label">Music</span>
-  </button>
 
   <!-- Greeting notification and back-to-top button (controlled by js/script.js) -->
   <div class="toast" id="toast" role="status" hidden></div>
