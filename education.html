@@ -81,7 +81,7 @@
             <div class="timeline-body">
               <h3>Diploma in Information Management</h3>
               <p class="meta">Universiti Teknologi MARA (UiTM) | 2024 to present</p>
-              <p>Studying web development (IMD 318), databases and information systems. Current CGPA: 3.50</p>
+              <p>Studying web development (IMD 318), databases and information systems. Current CGPA: <strong>3.50</strong><sub> (out of 4.00)</sub></p>
             </div>
           </li>
           <li>
@@ -89,7 +89,7 @@
             <div class="timeline-body">
               <h3>Sijil Pelajaran Malaysia | 2023</h3>
               <p class="meta">Sekolah Menengah Kebangsaan Bukit Gading | 2023</p>
-              <p>Achieved 8A+ in the Sijil Pelajaran Malaysia (SPM) examination.</p>
+              <p>Achieved 8A<sup>+</sup> in the Sijil Pelajaran Malaysia (SPM) examination.</p>
             </div>
           </li>
           <li>
@@ -156,13 +156,10 @@
     </div>
   </footer>
 
-  <!-- Background music: plays on every page and loops. Put your song at audio/song.mp3 -->
+  <!-- Background music: starts by itself on every page and loops. Put your song at audio/song.mp3 -->
   <audio id="bg-music" loop preload="auto">
     <source src="audio/song.mp3" type="audio/mpeg">
   </audio>
-  <button type="button" class="music-btn" id="music-toggle" aria-pressed="false" hidden>
-    <span aria-hidden="true">&#9834;</span> <span id="music-label">Music</span>
-  </button>
 
   <!-- Greeting notification and back-to-top button (controlled by js/script.js) -->
   <div class="toast" id="toast" role="status" hidden></div>
