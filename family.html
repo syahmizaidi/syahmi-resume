@@ -19,6 +19,75 @@
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.className += ' js';</script>
   <script src="js/script.js" defer></script>
+
+  <!-- Styles for this page only (family photo, parents frame and 4 sibling cards) -->
+  <style>
+    .family-block { margin-top: 2.5rem; }
+    .family-block:first-of-type { margin-top: 0; }
+    .family-subtitle { text-align: center; margin: 0 0 1rem; }
+
+    /* Wide 16:9 frames (1920 x 1080) */
+    .family-wide {
+      margin: 0 auto;
+      max-width: 960px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
+      background: #fff;
+    }
+    .family-wide img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .family-wide figcaption,
+    .family-info {
+      padding: 1rem 1.25rem;
+      text-align: center;
+    }
+    .family-info p { margin: .25rem 0; }
+    .family-info .rel {
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: .7;
+    }
+    .family-info .name { font-weight: 600; font-size: 1.05rem; }
+    .family-info .job { opacity: .85; }
+
+    /* 4 siblings in one row, left to right (800 x 600 = 4:3) */
+    .sibling-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .sibling-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
+      background: #fff;
+    }
+    .sibling-card figure { margin: 0; }
+    .sibling-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    @media (max-width: 900px) {
+      .sibling-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .sibling-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -75,32 +144,80 @@
           <h2 id="members-title">Meet my family</h2>
         </header>
 
-        <p class="page-intro"><mark class="edit-me">[EDIT: write one or two sentences about your family]</mark></p>
+        <p class="page-intro">I come from a close and loving family of six. My parents and my siblings have always supported me and are the reason I keep working hard every day.</p>
 
-        <!-- EDIT: put your family photo in the images folder and name it family.jpg -->
-        <figure class="family-photo">
-          <img src="images/family.jpg" alt="Muhammad Syahmi with his family" width="800" height="600">
-          <figcaption>My family</figcaption>
-        </figure>
+        <!-- ===== 1. WHOLE FAMILY PHOTO (family1.jpg, 1920 x 1080) ===== -->
+        <div class="family-block" id="whole-family">
+          <figure class="family-wide">
+            <img src="images/family1.jpg" alt="Muhammad Syahmi with his whole family" width="1920" height="1080">
+            <figcaption>My family</figcaption>
+          </figure>
+        </div>
 
-        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="family-caption">
-          <table class="info-table">
-            <caption id="family-caption">Family members</caption>
-            <thead>
-              <tr>
-                <th scope="col">Relationship</th>
-                <th scope="col">Name</th>
-                <th scope="col">Occupation</th>
-              </tr>
-            </thead>
-            <!-- EDIT: replace every highlighted cell. Copy a row to add more brothers or sisters. -->
-            <tbody>
-              <tr><th scope="row">Father</th><td><mark class="edit-me">[EDIT: name]</mark></td><td><mark class="edit-me">[EDIT: occupation]</mark></td></tr>
-              <tr><th scope="row">Mother</th><td><mark class="edit-me">[EDIT: name]</mark></td><td><mark class="edit-me">[EDIT: occupation]</mark></td></tr>
-              <tr><th scope="row">Sibling</th><td><mark class="edit-me">[EDIT: name]</mark></td><td><mark class="edit-me">[EDIT: occupation or school]</mark></td></tr>
-              <tr><th scope="row">Sibling</th><td><mark class="edit-me">[EDIT: name]</mark></td><td><mark class="edit-me">[EDIT: occupation or school]</mark></td></tr>
-            </tbody>
-          </table>
+        <!-- ===== 2. PARENTS (family2.jpg, 1920 x 1080) ===== -->
+        <div class="family-block" id="parents">
+          <h3 class="family-subtitle">My parents</h3>
+          <div class="family-wide">
+            <figure style="margin:0;">
+              <img src="images/family2.jpg" alt="Photo of my father and mother" width="1920" height="1080">
+            </figure>
+            <div class="family-info">
+              <p class="rel">Parents</p>
+              <p class="name">Zaidi Bin Ahmad &amp; Norhayati Binti Ismail</p>
+              <p class="job">Businessman &amp; Housewife</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 3. SIBLINGS: 4 cards in one row (family3.jpg to family6.jpg, 800 x 600) ===== -->
+        <div class="family-block" id="siblings">
+          <h3 class="family-subtitle">My brothers and sisters</h3>
+
+          <ul class="sibling-grid">
+            <li class="sibling-card">
+              <figure>
+                <img src="images/family3.jpg" alt="Photo of my eldest sibling" width="800" height="600">
+              </figure>
+              <div class="family-info">
+                <p class="rel">Elder sister</p>
+                <p class="name">Nur Aisyah Binti Zaidi</p>
+                <p class="job">Teacher</p>
+              </div>
+            </li>
+
+            <li class="sibling-card">
+              <figure>
+                <img src="images/family4.jpg" alt="Photo of my second sibling" width="800" height="600">
+              </figure>
+              <div class="family-info">
+                <p class="rel">Elder brother</p>
+                <p class="name">Muhammad Hafiz Bin Zaidi</p>
+                <p class="job">Engineer</p>
+              </div>
+            </li>
+
+            <li class="sibling-card">
+              <figure>
+                <img src="images/family5.jpg" alt="Photo of my younger sibling" width="800" height="600">
+              </figure>
+              <div class="family-info">
+                <p class="rel">Younger sister</p>
+                <p class="name">Nur Sofea Binti Zaidi</p>
+                <p class="job">Student, SMK Bukit Gading</p>
+              </div>
+            </li>
+
+            <li class="sibling-card">
+              <figure>
+                <img src="images/family6.jpg" alt="Photo of my youngest sibling" width="800" height="600">
+              </figure>
+              <div class="family-info">
+                <p class="rel">Younger brother</p>
+                <p class="name">Muhammad Danish Bin Zaidi</p>
+                <p class="job">Student, SK Merbau Sempak</p>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
