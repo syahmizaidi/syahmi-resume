@@ -7,7 +7,7 @@
    5. Scroll reveal animation
    6. Responsive image map (home page)
    7. Sitemap search
-   8. Background music (every page, loops, resumes between pages)
+   8. Background music (starts by itself, loops, on/off button, resumes between pages)
    ========================================================== */
 (function () {
   'use strict';
@@ -176,15 +176,17 @@
   }
 
   /* ---------- 8. Background music ---------- */
-  /* Browsers only allow sound after the visitor taps, clicks or presses a key.
-     So the song tries to start on its own, and if the browser blocks it, it starts on the first tap.
-     The play position is saved so the song carries on from the same place on the next page. */
+  /* The song tries to start by itself on every page and loops forever.
+     Browsers stop the sound when you open another page and block it again until the visitor
+     taps, clicks or presses a key, so the button shows "Tap to play music" and the song also
+     starts on the first tap, click or key press anywhere on the page.
+     The play position and the on/off choice are saved, so the song carries on from the same place. */
   var music = document.getElementById('bg-music');
   var musicBtn = document.getElementById('music-toggle');
   var musicLabel = document.getElementById('music-label');
 
   if (music && musicBtn && musicLabel) {
-    var wantsMusic = getSaved('musicOn') !== 'no';     /* on by default; off only if the visitor turned it off */
+    var wantsMusic = getSaved('musicOn') !== 'no';      /* on by default; off only if the visitor turned it off */
     var musicSource = music.querySelector('source');
     music.volume = 0.6;
     musicBtn.hidden = false;
@@ -204,22 +206,32 @@
     music.addEventListener('timeupdate', function () { save('musicTime', String(music.currentTime)); });
     window.addEventListener('pagehide', function () { save('musicTime', String(music.currentTime)); });
 
-    /* Start the song on the first tap, click or key press if the browser blocked autoplay */
-    var armGesture = function () {
-      var events = ['pointerdown', 'keydown', 'touchstart'];
-      var start = function (event) {
-        if (musicBtn.contains(event.target)) { return; }   /* the music button has its own click action */
-        events.forEach(function (name) { document.removeEventListener(name, start, true); });
-        if (wantsMusic && music.paused) { tryPlay(); }
-      };
-      events.forEach(function (name) { document.addEventListener(name, start, true); });
+    /* If autoplay is blocked, try again on the visitor's first real tap, click or key press.
+       "touchend" and "pointerup" are the events phones count as a tap. */
+    var gestureEvents = ['click', 'keydown', 'touchend', 'pointerup'];
+
+    var stopWaiting = function () {
+      gestureEvents.forEach(function (name) { document.removeEventListener(name, onGesture, true); });
+    };
+
+    var onGesture = function (event) {
+      if (musicBtn.contains(event.target)) { return; }  /* the music button has its own click action */
+      if (!wantsMusic || !music.paused) { stopWaiting(); return; }
+      var again = music.play();
+      if (again && again.then) {
+        again.then(stopWaiting).catch(function () { /* wait for the next tap */ });
+      }
+    };
+
+    var waitForTap = function () {
+      gestureEvents.forEach(function (name) { document.addEventListener(name, onGesture, true); });
     };
 
     var tryPlay = function () {
       var attempt = music.play();
       if (attempt && attempt.then) {
         attempt.then(function () { setMusicUI(true); })
-               .catch(function () { setMusicUI(false); armGesture(); });
+               .catch(function () { setMusicUI(false); waitForTap(); });
       }
     };
 
@@ -241,7 +253,7 @@
 
     /* If the song file is missing, hide the button instead of showing a broken control */
     if (musicSource) {
-      musicSource.addEventListener('error', function () { musicBtn.hidden = true; });
+      musicSource.addEventListener('error', function () { musicBtn.hidden = true; stopWaiting(); });
     }
 
     setMusicUI(false);
