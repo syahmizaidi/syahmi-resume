@@ -99,7 +99,7 @@
     contrast.addEventListener('click', function () { setContrast(!root.classList.contains('hc')); });
   }
 
-  /* Soft theme is the normal look. The "Hard theme" button switches to the sharp, bold look.
+  /* Soft theme is the normal (light) look. The "Hard theme" button turns the whole page dark.
      The choice is remembered on every page. */
   var themeBtn = document.getElementById('theme-toggle');
   function setHard(on) {
