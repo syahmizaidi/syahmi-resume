@@ -710,6 +710,12 @@ a:focus-visible {
   color: var(--navy);
 }
 
+/* "My biodata" title box: same colour and gold edge as the label cells (Full name ... Phone) */
+.info-table caption {
+  background: var(--cream);
+  border-left: 4px solid var(--gold);
+}
+
 .info-table th,
 .info-table td {
   padding: 0.75rem 1rem;
@@ -738,6 +744,21 @@ a:focus-visible {
 
 /* Highlight for text you still need to replace. Delete the <mark> tags once done. */
 mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
+
+/* Quick profile (Biodata page): a box in the same colour as the table label cells */
+.quick-card {
+  margin: 0.75rem 0 0;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;                 /* scrolls sideways on small screens */
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--cream);
+  border-left: 4px solid var(--gold);
+  box-shadow: 0 6px 20px rgba(15, 31, 61, 0.1);
+}
+.quick-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 /* Lists: custom marker (unordered) and numbered circles (ordered) */
 .two-col {
@@ -1226,6 +1247,7 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .hc .toast { box-shadow: 6px 6px 0 var(--gold); }
 .hc .sitemap-search input { border: 3px solid var(--navy); }
 .hc .goals li::before { border-width: 3px; border-radius: 0; }
+.hc .quick-card { border: 3px solid var(--navy); border-radius: 0; box-shadow: 8px 8px 0 var(--navy); }
 
 /* ---------- 8d. Hard theme ----------
    The normal look is the soft theme (light colours). The hard theme (button "Hard theme" in the top strip)
@@ -1302,7 +1324,15 @@ html.hard .goals li::before { color: var(--heading); }
 
 /* Label cells in the tables (charcoal background, so the text is light) */
 html.hard .journey tbody th,
-html.hard .info-table tbody th[scope="row"] { color: var(--heading); }
+html.hard .info-table tbody th[scope="row"],
+html.hard .info-table caption { color: var(--heading); }
+
+/* Quick profile box: black frame, gold left edge */
+html.hard .quick-card {
+  border: var(--box-border);
+  border-left: 4px solid var(--gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
 
 /* Years */
 html.hard .timeline .year { color: var(--gold-light); }                 /* on the green page */
@@ -1356,6 +1386,7 @@ html.hard.hc :is(.glance, .skill, .ach-card, .exp-card, .explore-card, .sitemap-
 html.hard.hc .about-photo { box-shadow: 14px 14px 0 #000; }
 html.hard.hc .btn { box-shadow: 4px 4px 0 #000; }
 html.hard.hc .btn:hover { box-shadow: none; }
+html.hard.hc .quick-card { border-width: 3px; box-shadow: 8px 8px 0 #000; }
 
 /* ---------- 9. Responsive rules ---------- */
 @media (max-width: 52rem) {
