@@ -1225,21 +1225,22 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .hc .goals li::before { border-width: 3px; border-radius: 0; }
 
 /* Hard theme (button "Hard theme" in the top strip).
-   The normal look is the soft theme (light colours). The hard theme turns the whole page dark.
-   The choice is remembered on every page. */
+   The normal look is the soft theme (light colours). The hard theme turns the whole page deep green
+   with black border lines. White boxes stay white. The choice is remembered on every page.
+   Colours: #436552 = NP 1799 (Green Abyss), #E1EBE0 = NP 0471 (Savannaah Air). */
 .hard {
-  color-scheme: dark;
-  --white: #1e2745;      /* page and header background */
-  --cream: #28345a;      /* alternate sections */
-  --text: #e8ebf3;
-  --muted: #bac3da;
-  --line: #46568a;
-  --gold-deep: #e3c785;  /* accent text on dark backgrounds */
-  --heading: #f4f1e8;    /* headings and links */
-  --surface: #303e68;    /* cards and tables */
+  --white: #436552;      /* page and header background (NP 1799) */
+  --cream: #3a5646;      /* alternate sections (a slightly deeper tone of the page colour) */
+  --text: #E1EBE0;       /* text on the green background (NP 0471) */
+  --muted: #c3d3c4;
+  --line: #000;          /* black lines */
+  --gold-deep: #e6cf94;  /* small accent text on green */
+  --heading: #E1EBE0;    /* headings and links on green */
+  --navy: #1b2f25;       /* top strip, footer, table heads and buttons: very deep green */
+  --navy-soft: #2a4538;
 }
 
-/* Cards, tables and boxes sit slightly lighter than the page */
+/* White boxes stay white, with black borders and dark text inside */
 .hard .glance,
 .hard .skill,
 .hard .ach-card,
@@ -1252,13 +1253,20 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .hard .family-wide,
 .hard .sibling-card,
 .hard .audio-box {
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0, 0, 0, 0.3);
+  --text: #2a2f3a;
+  --muted: #5d6472;
+  --gold-deep: #8a6d33;
+  --heading: #1b2f25;
+  --cream: #E1EBE0;      /* photo frames and table label cells inside white boxes (NP 0471) */
+  background: #fff;
+  color: var(--text);
+  border: 2px solid #000;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
-/* Text that is dark navy on the soft theme becomes light */
+/* Text that is dark navy on the soft theme follows the colour of its background */
 .hard main a:not(.btn) { color: var(--heading); }
-.hard main a:not(.btn):hover { color: var(--gold); }
+.hard main a:not(.btn):hover { color: var(--gold-deep); }
 .hard .brand,
 .hard .menu a { color: var(--heading); }
 .hard .menu a:hover,
@@ -1279,28 +1287,29 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .hard .explore-card h3,
 .hard .sitemap-card span { color: var(--heading); }
 
-.hard .journey tbody tr:hover td,
-.hard .info-table tbody tr:hover td { background: #3a4a78; }
-.hard .sitemap-search input { background: var(--surface); }
+.hard .site-header { border-bottom: 2px solid #000; }
+.hard .topstrip { border-bottom: 2px solid #000; }
+.hard .video-frame { border: 2px solid #000; }
+.hard .btn { border: 2px solid #000; }
 .hard .btn--dark { border-color: var(--gold); }
+.hard .sitemap-search input { background: #fff; color: #2a2f3a; border: 2px solid #000; }
 
-/* The wave above tinted sections uses the dark tint */
+/* Wave edges use the new colours */
 .hard .section--alt::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C240 0 480 0 720 30 S1200 60 1440 0 V60 Z' fill='%2328345a'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C240 0 480 0 720 30 S1200 60 1440 0 V60 Z' fill='%233a5646'/%3E%3C/svg%3E");
+}
+.hard .site-footer::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C240 0 480 0 720 30 S1200 60 1440 0 V60 Z' fill='%231b2f25'/%3E%3C/svg%3E");
 }
 
-/* Hard theme and High contrast switched on together: dark page with white text and bold edges */
+/* Hard theme and High contrast switched on together */
 .hard.hc {
   --text: #fff;
   --muted: #fff;
-  --line: #8fa0c8;
-  --gold-deep: #ffd978;
+  --heading: #fff;
+  --gold-deep: #ffe08a;
 }
-.hard.hc .year,
-.hard.hc .exp-year,
-.hard.hc .ach-year,
-.hard.hc .skill-no,
-.hard.hc .journey tbody td:nth-of-type(1) { color: var(--gold); }
+.hard.hc .year { color: var(--gold); }
 .hard.hc .site-header { border-bottom-color: var(--gold); }
 .hard.hc .glance,
 .hard.hc .skill,
@@ -1313,12 +1322,17 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .hard.hc .family-photo,
 .hard.hc .family-wide,
 .hard.hc .sibling-card,
-.hard.hc .audio-box,
-.hard.hc .video-frame,
-.hard.hc .about-photo { border-color: #fff; box-shadow: 8px 8px 0 var(--gold); }
+.hard.hc .audio-box {
+  --text: #000;
+  --muted: #1a1a1a;
+  --heading: #000;
+  --gold-deep: #5a4200;
+  border: 3px solid #000;
+  box-shadow: 8px 8px 0 var(--gold);
+}
 .hard.hc .btn,
-.hard.hc .to-top { border-color: #fff; box-shadow: 4px 4px 0 var(--gold); }
-.hard.hc .sitemap-search input { border-color: #fff; }
+.hard.hc .to-top { border-color: #000; box-shadow: 4px 4px 0 var(--gold); }
+.hard.hc .sitemap-search input { border: 3px solid #000; }
 
 /* ---------- 9. Responsive rules ---------- */
 @media (max-width: 52rem) {
