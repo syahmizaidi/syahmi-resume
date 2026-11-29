@@ -3,10 +3,11 @@
    1. Live clock
    2. Greeting notification (shown once per visit)
    3. Back-to-top button
-   4. Text size and high-contrast options
+   4. Text size, high-contrast and hard theme options
    5. Scroll reveal animation
-   6. Sitemap search
-   7. Background music (starts by itself, loops, on/off button, resumes between pages)
+   6. Responsive image map (home page)
+   7. Sitemap search
+   8. Background music (every page, loops, resumes between pages)
    ========================================================== */
 (function () {
   'use strict';
@@ -98,6 +99,19 @@
     contrast.addEventListener('click', function () { setContrast(!root.classList.contains('hc')); });
   }
 
+  /* Soft theme is the normal look. The "Hard theme" button switches to the sharp, bold look.
+     The choice is remembered on every page. */
+  var themeBtn = document.getElementById('theme-toggle');
+  function setHard(on) {
+    root.classList.toggle('hard', on);
+    if (themeBtn) { themeBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    save('hardTheme', on ? 'yes' : 'no');
+  }
+  if (getSaved('hardTheme') === 'yes') { setHard(true); }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () { setHard(!root.classList.contains('hard')); });
+  }
+
   /* ---------- 5. Scroll reveal animation ---------- */
   var revealTargets = document.querySelectorAll(
     '.section-head, .about-grid, .exp-card, .ach-card, .skill, .timeline > li, .table-wrap, ' +
@@ -119,7 +133,33 @@
     });
   }
 
-  /* ---------- 6. Sitemap search ---------- */
+  /* ---------- 6. Responsive image map ---------- */
+  var banner = document.querySelector('img[usemap="#bannermap"]');
+  var map = document.getElementById('bannermap');
+  if (banner && map) {
+    var areas = map.querySelectorAll('area');
+    var BASE_WIDTH = 1024;                      /* width the coordinates were written for */
+
+    areas.forEach(function (area) {
+      area.setAttribute('data-coords', area.getAttribute('coords'));
+    });
+
+    var scaleMap = function () {
+      var ratio = banner.clientWidth / BASE_WIDTH;
+      areas.forEach(function (area) {
+        var scaled = area.getAttribute('data-coords').split(',').map(function (n) {
+          return Math.round(Number(n) * ratio);
+        });
+        area.setAttribute('coords', scaled.join(','));
+      });
+    };
+
+    banner.addEventListener('load', scaleMap);
+    window.addEventListener('resize', scaleMap);
+    scaleMap();
+  }
+
+  /* ---------- 7. Sitemap search ---------- */
   var searchBox = document.getElementById('sitemap-search');
   var status = document.getElementById('sitemap-status');
   if (searchBox) {
@@ -148,18 +188,16 @@
     });
   }
 
-  /* ---------- 7. Background music ---------- */
-  /* The song tries to start by itself on every page and loops forever.
-     Browsers stop the sound when you open another page and block it again until the visitor
-     taps, clicks or presses a key, so the button shows "Tap to play music" and the song also
-     starts on the first tap, click or key press anywhere on the page.
-     The play position and the on/off choice are saved, so the song carries on from the same place. */
+  /* ---------- 8. Background music ---------- */
+  /* Browsers only allow sound after the visitor taps, clicks or presses a key.
+     So the song tries to start on its own, and if the browser blocks it, it starts on the first tap.
+     The play position is saved so the song carries on from the same place on the next page. */
   var music = document.getElementById('bg-music');
   var musicBtn = document.getElementById('music-toggle');
   var musicLabel = document.getElementById('music-label');
 
   if (music && musicBtn && musicLabel) {
-    var wantsMusic = getSaved('musicOn') !== 'no';      /* on by default; off only if the visitor turned it off */
+    var wantsMusic = getSaved('musicOn') !== 'no';     /* on by default; off only if the visitor turned it off */
     var musicSource = music.querySelector('source');
     music.volume = 0.6;
     musicBtn.hidden = false;
@@ -179,32 +217,22 @@
     music.addEventListener('timeupdate', function () { save('musicTime', String(music.currentTime)); });
     window.addEventListener('pagehide', function () { save('musicTime', String(music.currentTime)); });
 
-    /* If autoplay is blocked, try again on the visitor's first real tap, click or key press.
-       "touchend" and "pointerup" are the events phones count as a tap. */
-    var gestureEvents = ['click', 'keydown', 'touchend', 'pointerup'];
-
-    var stopWaiting = function () {
-      gestureEvents.forEach(function (name) { document.removeEventListener(name, onGesture, true); });
-    };
-
-    var onGesture = function (event) {
-      if (musicBtn.contains(event.target)) { return; }  /* the music button has its own click action */
-      if (!wantsMusic || !music.paused) { stopWaiting(); return; }
-      var again = music.play();
-      if (again && again.then) {
-        again.then(stopWaiting).catch(function () { /* wait for the next tap */ });
-      }
-    };
-
-    var waitForTap = function () {
-      gestureEvents.forEach(function (name) { document.addEventListener(name, onGesture, true); });
+    /* Start the song on the first tap, click or key press if the browser blocked autoplay */
+    var armGesture = function () {
+      var events = ['pointerdown', 'keydown', 'touchstart'];
+      var start = function (event) {
+        if (musicBtn.contains(event.target)) { return; }   /* the music button has its own click action */
+        events.forEach(function (name) { document.removeEventListener(name, start, true); });
+        if (wantsMusic && music.paused) { tryPlay(); }
+      };
+      events.forEach(function (name) { document.addEventListener(name, start, true); });
     };
 
     var tryPlay = function () {
       var attempt = music.play();
       if (attempt && attempt.then) {
         attempt.then(function () { setMusicUI(true); })
-               .catch(function () { setMusicUI(false); waitForTap(); });
+               .catch(function () { setMusicUI(false); armGesture(); });
       }
     };
 
@@ -226,7 +254,7 @@
 
     /* If the song file is missing, hide the button instead of showing a broken control */
     if (musicSource) {
-      musicSource.addEventListener('error', function () { musicBtn.hidden = true; stopWaiting(); });
+      musicSource.addEventListener('error', function () { musicBtn.hidden = true; });
     }
 
     setMusicUI(false);
