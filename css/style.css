@@ -509,7 +509,6 @@ a:focus-visible {
 
 /* Journey table */
 .table-wrap {
-  width: 100%;
   max-width: 62rem;
   margin: 0 auto;
   overflow-x: auto;          /* scrolls sideways on small screens */
@@ -796,7 +795,15 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .exp-body ul { padding-left: 1.4rem; list-style-type: "\25C6  "; }
 .exp-body li::marker { color: var(--gold); font-size: 0.8em; }
 
-/* Home page: explore cards */
+/* Home page: banner hint and explore cards */
+.map-hint {
+  margin: 0.75rem auto 0;
+  padding: 0 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 .explore-grid {
   list-style: none;
   max-width: 62rem;
@@ -900,35 +907,50 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 }
 .sitemap-sub li::marker { color: var(--gold); font-size: 0.8em; }
 
-/* ---------- Text formatting: bold, underline, colour, sup/sub, pre ---------- */
-strong { font-weight: 600; color: var(--navy); }
-em { font-style: italic; }
-u { text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.text-gold { color: var(--gold-deep); font-weight: 600; }
-sup, sub { font-size: 0.7em; line-height: 0; }
-
-.quick-title {
+/* Sitemap picture links: each picture opens its page */
+.sitemap-cards {
+  list-style: none;
   max-width: 62rem;
-  margin: 3rem auto 0.75rem;
+  margin: 0 auto 3rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+}
+
+.sitemap-card {
+  display: block;
+  height: 100%;
+  background: var(--white);
+  border-top: 4px solid var(--gold);
+  box-shadow: 0 6px 20px rgba(15, 31, 61, 0.08);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sitemap-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(15, 31, 61, 0.16);
+}
+
+.sitemap-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--cream);
+}
+
+.sitemap-card span {
+  display: block;
+  padding: 0.8rem 1rem;
+  text-align: center;
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: 1.4rem;
   font-weight: 600;
   color: var(--navy);
 }
-
-.quick-card {
-  max-width: 62rem;
-  margin: 0 auto;
-  padding: 1.25rem 1.5rem;
-  overflow-x: auto;                 /* scrolls sideways on small screens */
-  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-size: 0.85rem;
-  line-height: 1.7;
-  color: #fff;
-  background: var(--navy);
-  border-left: 4px solid var(--gold);
-}
-.quick-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 /* ---------- 7. Buttons ---------- */
 .btn {
@@ -1150,6 +1172,52 @@ sup, sub { font-size: 0.7em; line-height: 0; }
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
+/* Hard theme (button "Hard theme" in the top strip).
+   The normal look is the soft theme: cream backgrounds, rounded corners and gentle shadows.
+   The hard theme is sharp and bold: black text, square corners, thick borders and flat offset shadows. */
+.hard {
+  --text: #000;
+  --muted: #1f2430;
+  --line: #0f1f3d;
+  --gold: #f0b400;
+  --gold-deep: #6b4e00;
+}
+.hard body { font-weight: 500; }
+.hard .topstrip { border-bottom: 3px solid var(--gold); }
+.hard .site-header { border-bottom: 3px solid var(--navy); }
+.hard .menu a { border-bottom-width: 3px; }
+.hard .brand-mark { border-width: 3px; border-radius: 0; }
+.hard .section-head h2 { font-weight: 600; }
+.hard .section-head h2::after { width: 4.5rem; height: 4px; }
+.hard .page-hero h1 { text-shadow: 3px 3px 0 var(--gold-deep); }
+.hard .about-photo { border: 3px solid var(--navy); box-shadow: 14px 14px 0 var(--navy); }
+
+.hard .glance,
+.hard .skill,
+.hard .ach-card,
+.hard .exp-card,
+.hard .explore-card,
+.hard .sitemap-card,
+.hard .thumb figure,
+.hard .table-wrap,
+.hard .family-photo,
+.hard .family-wide,
+.hard .sibling-card,
+.hard .audio-box,
+.hard .video-frame {
+  border: 3px solid var(--navy);
+  border-radius: 0;
+  box-shadow: 8px 8px 0 var(--navy);
+}
+
+.hard .btn { border: 3px solid var(--navy); border-radius: 0; box-shadow: 4px 4px 0 var(--navy); }
+.hard .btn:hover { box-shadow: none; transform: translate(4px, 4px); }
+.hard .music-btn { border-radius: 0; box-shadow: 4px 4px 0 var(--gold); }
+.hard .to-top { border: 3px solid var(--navy); border-radius: 0; box-shadow: 4px 4px 0 var(--navy); }
+.hard .toast { box-shadow: 6px 6px 0 var(--gold); }
+.hard .sitemap-search input { border: 3px solid var(--navy); }
+.hard .goals li::before { border-width: 3px; border-radius: 0; }
+
 /* High-contrast option (button in the top strip) */
 .hc {
   --text: #000;
@@ -1159,7 +1227,7 @@ sup, sub { font-size: 0.7em; line-height: 0; }
   --line: #555;
 }
 .hc a { text-decoration: underline; }
-.hc .menu a, .hc .btn, .hc .brand, .hc .explore-card, .hc .thumb-link { text-decoration: none; }
+.hc .menu a, .hc .btn, .hc .brand, .hc .explore-card, .hc .sitemap-card, .hc .thumb-link { text-decoration: none; }
 .hc .year, .hc .exp-year, .hc .ach-year, .hc .skill-no, .hc .journey tbody td:nth-of-type(1) { color: #5a4200; }
 
 /* ---------- 9. Responsive rules ---------- */
@@ -1176,11 +1244,11 @@ sup, sub { font-size: 0.7em; line-height: 0; }
   .timeline > li { grid-template-columns: 1fr; gap: 0.5rem; }
   .year { font-size: 2.6rem; }
 
-  .exp-card { grid-template-columns: minmax(0, 1fr); }
+  .exp-card { grid-template-columns: 1fr; }
   .exp-card:nth-child(even) .exp-photo { order: 0; }
   .exp-body { padding: 1.5rem 1.25rem; }
 
-  .ach-grid { grid-template-columns: minmax(0, 1fr); max-width: 26rem; }
+  .ach-grid { grid-template-columns: 1fr; max-width: 26rem; }
 
   .section { padding: 5rem 0 3.5rem; }
   .glance { padding: 1.25rem; }
@@ -1199,6 +1267,6 @@ sup, sub { font-size: 0.7em; line-height: 0; }
   .thumb img { transition: none; }
   .hero-banner, .glance, .brand-mark, .page-hero h1, .thumb, .toast { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .explore-card, .to-top { transition: none; }
+  .explore-card, .sitemap-card, .to-top { transition: none; }
   .music-btn[aria-pressed="true"] > span:first-child { animation: none; }
 }
