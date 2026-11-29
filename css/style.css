@@ -918,6 +918,8 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
   gap: 1.25rem;
 }
 
+.sitemap-cards .sitemap-page { padding: 0; border-bottom: 0; }
+
 .sitemap-card {
   display: block;
   height: 100%;
@@ -1172,26 +1174,72 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
-/* Hard theme (button "Hard theme" in the top strip).
-   The normal look is the soft theme: cream backgrounds, rounded corners and gentle shadows.
-   The hard theme is sharp and bold: black text, square corners, thick borders and flat offset shadows. */
-.hard {
+/* High-contrast option (button "High contrast" in the top strip).
+   Black text, white backgrounds, underlined links, square corners, thick borders and flat offset shadows. */
+.hc {
   --text: #000;
-  --muted: #1f2430;
-  --line: #0f1f3d;
+  --muted: #1a1a1a;
   --gold: #f0b400;
-  --gold-deep: #6b4e00;
+  --gold-deep: #5a4200;
+  --cream: #fff;
+  --line: #0f1f3d;
 }
-.hard body { font-weight: 500; }
-.hard .topstrip { border-bottom: 3px solid var(--gold); }
-.hard .site-header { border-bottom: 3px solid var(--navy); }
-.hard .menu a { border-bottom-width: 3px; }
-.hard .brand-mark { border-width: 3px; border-radius: 0; }
-.hard .section-head h2 { font-weight: 600; }
-.hard .section-head h2::after { width: 4.5rem; height: 4px; }
-.hard .page-hero h1 { text-shadow: 3px 3px 0 var(--gold-deep); }
-.hard .about-photo { border: 3px solid var(--navy); box-shadow: 14px 14px 0 var(--navy); }
+.hc a { text-decoration: underline; }
+.hc .menu a, .hc .btn, .hc .brand, .hc .explore-card, .hc .sitemap-card, .hc .thumb-link { text-decoration: none; }
+.hc .year, .hc .exp-year, .hc .ach-year, .hc .skill-no, .hc .journey tbody td:nth-of-type(1) { color: #5a4200; }
 
+.hc body { font-weight: 500; }
+.hc .topstrip { border-bottom: 3px solid var(--gold); }
+.hc .site-header { border-bottom: 3px solid var(--navy); }
+.hc .menu a { border-bottom-width: 3px; }
+.hc .brand-mark { border-width: 3px; border-radius: 0; }
+.hc .section-head h2 { font-weight: 600; }
+.hc .section-head h2::after { width: 4.5rem; height: 4px; }
+.hc .page-hero h1 { text-shadow: 3px 3px 0 var(--gold-deep); }
+.hc .about-photo { border: 3px solid var(--navy); box-shadow: 14px 14px 0 var(--navy); }
+
+.hc .glance,
+.hc .skill,
+.hc .ach-card,
+.hc .exp-card,
+.hc .explore-card,
+.hc .sitemap-card,
+.hc .thumb figure,
+.hc .table-wrap,
+.hc .family-photo,
+.hc .family-wide,
+.hc .sibling-card,
+.hc .audio-box,
+.hc .video-frame {
+  border: 3px solid var(--navy);
+  border-radius: 0;
+  box-shadow: 8px 8px 0 var(--navy);
+}
+
+.hc .btn { border: 3px solid var(--navy); border-radius: 0; box-shadow: 4px 4px 0 var(--navy); }
+.hc .btn:hover { box-shadow: none; transform: translate(4px, 4px); }
+.hc .music-btn { border-radius: 0; box-shadow: 4px 4px 0 var(--gold); }
+.hc .to-top { border: 3px solid var(--navy); border-radius: 0; box-shadow: 4px 4px 0 var(--navy); }
+.hc .toast { box-shadow: 6px 6px 0 var(--gold); }
+.hc .sitemap-search input { border: 3px solid var(--navy); }
+.hc .goals li::before { border-width: 3px; border-radius: 0; }
+
+/* Hard theme (button "Hard theme" in the top strip).
+   The normal look is the soft theme (light colours). The hard theme turns the whole page dark.
+   The choice is remembered on every page. */
+.hard {
+  color-scheme: dark;
+  --white: #0a0f1c;      /* page and header background */
+  --cream: #121a2e;      /* alternate sections */
+  --text: #e8ebf3;
+  --muted: #a9b2c6;
+  --line: #2b3754;
+  --gold-deep: #e3c785;  /* accent text on dark backgrounds */
+  --heading: #f4f1e8;    /* headings and links */
+  --surface: #151f38;    /* cards and tables */
+}
+
+/* Cards, tables and boxes sit slightly lighter than the page */
 .hard .glance,
 .hard .skill,
 .hard .ach-card,
@@ -1203,32 +1251,74 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .hard .family-photo,
 .hard .family-wide,
 .hard .sibling-card,
-.hard .audio-box,
-.hard .video-frame {
-  border: 3px solid var(--navy);
-  border-radius: 0;
-  box-shadow: 8px 8px 0 var(--navy);
+.hard .audio-box {
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-.hard .btn { border: 3px solid var(--navy); border-radius: 0; box-shadow: 4px 4px 0 var(--navy); }
-.hard .btn:hover { box-shadow: none; transform: translate(4px, 4px); }
-.hard .music-btn { border-radius: 0; box-shadow: 4px 4px 0 var(--gold); }
-.hard .to-top { border: 3px solid var(--navy); border-radius: 0; box-shadow: 4px 4px 0 var(--navy); }
-.hard .toast { box-shadow: 6px 6px 0 var(--gold); }
-.hard .sitemap-search input { border: 3px solid var(--navy); }
-.hard .goals li::before { border-width: 3px; border-radius: 0; }
+/* Text that is dark navy on the soft theme becomes light */
+.hard main a:not(.btn) { color: var(--heading); }
+.hard main a:not(.btn):hover { color: var(--gold); }
+.hard .brand,
+.hard .menu a { color: var(--heading); }
+.hard .menu a:hover,
+.hard .menu a[aria-current="page"] { color: var(--gold); }
 
-/* High-contrast option (button in the top strip) */
-.hc {
-  --text: #000;
-  --muted: #1a1a1a;
-  --gold-deep: #5a4200;
-  --cream: #fff;
-  --line: #555;
+.hard .section-head h2,
+.hard .timeline h3,
+.hard .skill h3,
+.hard .ach-body h3,
+.hard .exp-body h3,
+.hard .journey caption,
+.hard .journey tbody th,
+.hard .audio-box h3,
+.hard .info-table caption,
+.hard .info-table tbody th[scope="row"],
+.hard .two-col h3,
+.hard .goals li::before,
+.hard .explore-card h3,
+.hard .sitemap-card span { color: var(--heading); }
+
+.hard .journey tbody tr:hover td,
+.hard .info-table tbody tr:hover td { background: #1d2a4a; }
+.hard .sitemap-search input { background: var(--surface); }
+.hard .btn--dark { border-color: var(--gold); }
+
+/* The wave above tinted sections uses the dark tint */
+.hard .section--alt::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C240 0 480 0 720 30 S1200 60 1440 0 V60 Z' fill='%23121a2e'/%3E%3C/svg%3E");
 }
-.hc a { text-decoration: underline; }
-.hc .menu a, .hc .btn, .hc .brand, .hc .explore-card, .hc .sitemap-card, .hc .thumb-link { text-decoration: none; }
-.hc .year, .hc .exp-year, .hc .ach-year, .hc .skill-no, .hc .journey tbody td:nth-of-type(1) { color: #5a4200; }
+
+/* Hard theme and High contrast switched on together: dark page with white text and bold edges */
+.hard.hc {
+  --text: #fff;
+  --muted: #fff;
+  --line: #8fa0c8;
+  --gold-deep: #ffd978;
+}
+.hard.hc .year,
+.hard.hc .exp-year,
+.hard.hc .ach-year,
+.hard.hc .skill-no,
+.hard.hc .journey tbody td:nth-of-type(1) { color: var(--gold); }
+.hard.hc .site-header { border-bottom-color: var(--gold); }
+.hard.hc .glance,
+.hard.hc .skill,
+.hard.hc .ach-card,
+.hard.hc .exp-card,
+.hard.hc .explore-card,
+.hard.hc .sitemap-card,
+.hard.hc .thumb figure,
+.hard.hc .table-wrap,
+.hard.hc .family-photo,
+.hard.hc .family-wide,
+.hard.hc .sibling-card,
+.hard.hc .audio-box,
+.hard.hc .video-frame,
+.hard.hc .about-photo { border-color: #fff; box-shadow: 8px 8px 0 var(--gold); }
+.hard.hc .btn,
+.hard.hc .to-top { border-color: #fff; box-shadow: 4px 4px 0 var(--gold); }
+.hard.hc .sitemap-search input { border-color: #fff; }
 
 /* ---------- 9. Responsive rules ---------- */
 @media (max-width: 52rem) {
