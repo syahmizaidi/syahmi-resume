@@ -11,6 +11,9 @@
    6c. Pages added later: info tables, lists, sitemap, tools, notification
    7. Buttons
    8. Footer
+   8b. Animation
+   8c. Top strip tools, notification, back-to-top, reveal, high contrast
+   8d. Hard theme (green house colours) and Hard theme + High contrast together
    9. Responsive rules
    ========================================================== */
 
@@ -1224,94 +1227,135 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .hc .sitemap-search input { border: 3px solid var(--navy); }
 .hc .goals li::before { border-width: 3px; border-radius: 0; }
 
-/* Hard theme (button "Hard theme" in the top strip).
-   The normal look is the soft theme (light colours). The hard theme turns the whole page into the
-   green house colour scheme: green walls (NP 1799), pale mint trim (NP 0471), a dark charcoal roof,
-   wood accents and black lines. Everything that is white on the soft theme becomes the roof colour.
-   The choice is remembered on every page.
-   High contrast always keeps its own original look: while High contrast is on, the hard theme steps aside. */
-.hard:not(.hc) {
-  --page: #436552;       /* main colour: green walls (NP 1799 Mossy Mauve) */
-  --white: #3c3b46;      /* roof colour: replaces every white box, the header and the search box */
-  --cream: #3a5646;      /* alternate sections: a deeper green */
-  --text: #E1EBE0;       /* text: pale mint (NP 0471 Misty Moss) */
-  --muted: #c6d3c8;
-  --line: #000;          /* black lines */
-  --gold: #d2a56d;       /* wood accent: buttons, lines and years */
-  --gold-deep: #e0c196;  /* wood accent for small text */
-  --heading: #E1EBE0;    /* headings and links */
-  --navy: #1b2f25;       /* table heads, buttons and banners: very deep green */
-  --navy-soft: #2a4538;
-  --bar: #0f0f0f;        /* header and footer: black */
+/* ---------- 8d. Hard theme ----------
+   The normal look is the soft theme (light colours). The hard theme (button "Hard theme" in the top strip)
+   turns the page into the green house colour scheme.
+   What changes from the soft theme:
+     dark navy               ->  dark charcoal
+     white page and header   ->  green  #426A5A
+     white boxes (cards)     ->  pale mint  #CED9CC
+     cream sections          ->  deep charcoal  #23272F
+   The hard theme keeps working when "High contrast" is switched on too: the colours stay green and
+   charcoal, and High contrast adds black text, thick borders, flat shadows and underlined links.
+   "High contrast" on its own keeps its original look (the .hc rules above). */
+
+/* The colours. "html.hard" is stronger than ".hc", so the hard colours always win when both are on. */
+html.hard {
+  --navy: #1c1f25;        /* dark charcoal (was dark navy): top strip, footer, table heads, banners */
+  --navy-soft: #2c3038;   /* lighter charcoal: table footer, end of the banner gradient */
+  --cream: #23272f;       /* deep charcoal: alternate sections, photo frames, table label cells */
+  --white: #ced9cc;       /* pale mint: every box (cards, tables, glance bar, search box) */
+  --page: #426a5a;        /* green: page background and header */
+  --text: #e1ebe0;        /* text that sits on the green page: misty moss */
+  --muted: #dce6da;
+  --heading: #e1ebe0;     /* headings and links on the green page */
+  --gold: #d2a56d;        /* wood accent: buttons, lines, ring */
+  --gold-deep: #f5e4bd;   /* light wood: small labels on green or charcoal */
+  --gold-light: #ebcb97;  /* light wood: big years on the green page */
+  --line: #000;           /* black lines, like the window frames */
+
+  --box-text: #1c1f25;    /* text inside the pale boxes */
+  --box-muted: #3d4a44;
+  --wood: #7a4d22;        /* dark wood: years and labels inside the pale boxes */
+
+  --box-border: 2px solid #000;
+  --btn-border: 2px solid #000;
+  --bar-border: 2px solid #000;
 }
 
-.hard:not(.hc) body { background: var(--page); }
+html.hard body { background: var(--page); }
+html.hard .site-header { background: var(--page); border-bottom: var(--bar-border); }
+html.hard .topstrip { border-bottom: var(--bar-border); }
 
-/* Header (top strip + menu bar) and footer are black */
-.hard:not(.hc) .topstrip,
-.hard:not(.hc) .site-header,
-.hard:not(.hc) .site-footer { background: var(--bar); }
-
-/* Boxes: roof colour with black borders */
-.hard:not(.hc) .glance,
-.hard:not(.hc) .skill,
-.hard:not(.hc) .ach-card,
-.hard:not(.hc) .exp-card,
-.hard:not(.hc) .explore-card,
-.hard:not(.hc) .sitemap-card,
-.hard:not(.hc) .thumb figure,
-.hard:not(.hc) .table-wrap,
-.hard:not(.hc) .family-photo,
-.hard:not(.hc) .family-wide,
-.hard:not(.hc) .sibling-card,
-.hard:not(.hc) .audio-box {
-  --cream: #4a4a57;      /* photo frames and table label cells inside the boxes: a lighter roof tone */
+/* Pale boxes: dark text inside, black frame */
+html.hard :is(.glance, .skill, .ach-card, .exp-card, .explore-card, .sitemap-card, .thumb figure,
+              .table-wrap, .family-photo, .family-wide, .sibling-card, .audio-box) {
+  --text: var(--box-text);
+  --muted: var(--box-muted);
+  --gold-deep: var(--wood);
+  color: var(--text);
   background: var(--white);
-  border: 2px solid #000;
+  border: var(--box-border);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
-.hard:not(.hc) .video-frame,
-.hard:not(.hc) .about-photo { border: 2px solid #000; }
+html.hard :is(.video-frame, .about-photo) { border: var(--box-border); }
 
-/* Text that is dark navy on the soft theme becomes light */
-.hard:not(.hc) main a:not(.btn) { color: var(--heading); }
-.hard:not(.hc) main a:not(.btn):hover { color: var(--gold-deep); }
-.hard:not(.hc) .brand,
-.hard:not(.hc) .menu a { color: var(--heading); }
-.hard:not(.hc) .menu a:hover,
-.hard:not(.hc) .menu a[aria-current="page"] { color: var(--gold); }
+/* Links: light on the green page, dark inside the pale boxes */
+html.hard main a:not(.btn) { color: var(--heading); }
+html.hard main a:not(.btn):hover { color: var(--gold-deep); }
+html.hard :is(.glance, .skill, .ach-card, .exp-card, .explore-card, .sitemap-card, .thumb figure,
+              .table-wrap, .family-photo, .family-wide, .sibling-card, .audio-box) a:not(.btn) { color: var(--box-text); }
+html.hard :is(.glance, .skill, .ach-card, .exp-card, .explore-card, .sitemap-card, .thumb figure,
+              .table-wrap, .family-photo, .family-wide, .sibling-card, .audio-box) a:not(.btn):hover { color: var(--wood); }
 
-.hard:not(.hc) .section-head h2,
-.hard:not(.hc) .timeline h3,
-.hard:not(.hc) .skill h3,
-.hard:not(.hc) .ach-body h3,
-.hard:not(.hc) .exp-body h3,
-.hard:not(.hc) .journey caption,
-.hard:not(.hc) .journey tbody th,
-.hard:not(.hc) .audio-box h3,
-.hard:not(.hc) .info-table caption,
-.hard:not(.hc) .info-table tbody th[scope="row"],
-.hard:not(.hc) .two-col h3,
-.hard:not(.hc) .goals li::before,
-.hard:not(.hc) .explore-card h3,
-.hard:not(.hc) .sitemap-card span { color: var(--heading); }
+/* Header: light text on green */
+html.hard .brand,
+html.hard .menu a { color: var(--heading); }
+html.hard .menu a:hover,
+html.hard .menu a[aria-current="page"] { color: var(--gold-deep); }
 
-.hard:not(.hc) .site-header,
-.hard:not(.hc) .topstrip { border-bottom: 2px solid #000; }
-.hard:not(.hc) .btn { border: 2px solid #000; }
-.hard:not(.hc) .btn--dark { border-color: var(--gold); }
-.hard:not(.hc) .journey tbody tr:hover td,
-.hard:not(.hc) .info-table tbody tr:hover td { background: #4a4a57; }
-.hard:not(.hc) .sitemap-search input { border: 2px solid #000; }
-.hard:not(.hc) .sitemap-search input::placeholder { color: #b9bcc8; }
+/* Headings that sit directly on the green page or the charcoal sections */
+html.hard .section-head h2,
+html.hard .timeline h3,
+html.hard .two-col h3,
+html.hard .goals li::before { color: var(--heading); }
 
-/* Wave edges use the new colours */
-.hard:not(.hc) .section--alt::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C240 0 480 0 720 30 S1200 60 1440 0 V60 Z' fill='%233a5646'/%3E%3C/svg%3E");
+/* Label cells in the tables (charcoal background, so the text is light) */
+html.hard .journey tbody th,
+html.hard .info-table tbody th[scope="row"] { color: var(--heading); }
+
+/* Years */
+html.hard .timeline .year { color: var(--gold-light); }                 /* on the green page */
+html.hard :is(.skill-no, .ach-year, .exp-year) { color: var(--wood); }  /* inside the pale boxes */
+html.hard .journey tbody td:nth-of-type(1) { color: var(--wood); }
+html.hard .exp-body li::marker,
+html.hard .sitemap-sub li::marker { color: var(--wood); }
+
+/* Photo caption bar sits on charcoal */
+html.hard .exp-photo figcaption { color: var(--heading); }
+
+/* Table rows and search box */
+html.hard .journey tbody tr:hover td,
+html.hard .info-table tbody tr:hover td { background: #b7c7b4; }
+html.hard .sitemap-search input { color: var(--box-text); border: var(--box-border); }
+html.hard .sitemap-search input::placeholder { color: #4d5a54; }
+
+/* Buttons */
+html.hard .btn { border: var(--btn-border); }
+html.hard .btn--dark { border-color: var(--gold); }
+html.hard .footer-cta .btn:hover { background: #ced9cc; border-color: #ced9cc; color: var(--navy); }
+
+/* Wave edges use the new colours: charcoal sections and charcoal footer */
+html.hard .section--alt::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C240 0 480 0 720 30 S1200 60 1440 0 V60 Z' fill='%2323272f'/%3E%3C/svg%3E");
 }
-.hard:not(.hc) .site-footer::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C240 0 480 0 720 30 S1200 60 1440 0 V60 Z' fill='%230f0f0f'/%3E%3C/svg%3E");
+html.hard .site-footer::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C240 0 480 0 720 30 S1200 60 1440 0 V60 Z' fill='%231c1f25'/%3E%3C/svg%3E");
 }
+
+/* Hard theme + High contrast together: same green and charcoal colours,
+   with the extra strength of High contrast. */
+html.hard.hc {
+  --text: #f5fbf4;        /* page text: almost white mint */
+  --muted: #f5fbf4;
+  --heading: #f5fbf4;
+  --gold-deep: #ffe9b8;
+  --gold-light: #ffe6b0;
+  --box-text: #000;       /* pure black text inside the pale boxes */
+  --box-muted: #111;
+  --wood: #5e3a16;
+  --box-border: 3px solid #000;
+  --btn-border: 3px solid #000;
+  --bar-border: 3px solid #000;
+}
+html.hard.hc :is(.glance, .skill, .ach-card, .exp-card, .explore-card, .sitemap-card, .thumb figure,
+                 .table-wrap, .family-photo, .family-wide, .sibling-card, .audio-box, .video-frame) {
+  border-radius: 0;
+  box-shadow: 8px 8px 0 #000;
+}
+html.hard.hc .about-photo { box-shadow: 14px 14px 0 #000; }
+html.hard.hc .btn { box-shadow: 4px 4px 0 #000; }
+html.hard.hc .btn:hover { box-shadow: none; }
 
 /* ---------- 9. Responsive rules ---------- */
 @media (max-width: 52rem) {
