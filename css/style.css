@@ -1229,14 +1229,14 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
    The choice is remembered on every page. */
 .hard {
   color-scheme: dark;
-  --white: #0a0f1c;      /* page and header background */
-  --cream: #121a2e;      /* alternate sections */
+  --white: #1e2745;      /* page and header background */
+  --cream: #28345a;      /* alternate sections */
   --text: #e8ebf3;
-  --muted: #a9b2c6;
-  --line: #2b3754;
+  --muted: #bac3da;
+  --line: #46568a;
   --gold-deep: #e3c785;  /* accent text on dark backgrounds */
   --heading: #f4f1e8;    /* headings and links */
-  --surface: #151f38;    /* cards and tables */
+  --surface: #303e68;    /* cards and tables */
 }
 
 /* Cards, tables and boxes sit slightly lighter than the page */
@@ -1253,7 +1253,7 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .hard .sibling-card,
 .hard .audio-box {
   background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 /* Text that is dark navy on the soft theme becomes light */
@@ -1280,13 +1280,13 @@ mark.edit-me { background: #fff1a8; color: var(--text); padding: 0 0.25rem; }
 .hard .sitemap-card span { color: var(--heading); }
 
 .hard .journey tbody tr:hover td,
-.hard .info-table tbody tr:hover td { background: #1d2a4a; }
+.hard .info-table tbody tr:hover td { background: #3a4a78; }
 .hard .sitemap-search input { background: var(--surface); }
 .hard .btn--dark { border-color: var(--gold); }
 
 /* The wave above tinted sections uses the dark tint */
 .hard .section--alt::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C240 0 480 0 720 30 S1200 60 1440 0 V60 Z' fill='%23121a2e'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C240 0 480 0 720 30 S1200 60 1440 0 V60 Z' fill='%2328345a'/%3E%3C/svg%3E");
 }
 
 /* Hard theme and High contrast switched on together: dark page with white text and bold edges */
