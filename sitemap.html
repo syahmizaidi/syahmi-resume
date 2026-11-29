@@ -32,6 +32,7 @@
         <button type="button" class="tool-btn" id="text-smaller" aria-label="Make text smaller">A-</button>
         <button type="button" class="tool-btn" id="text-larger" aria-label="Make text larger">A+</button>
         <button type="button" class="tool-btn" id="contrast-toggle" aria-pressed="false">High contrast</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false">Hard theme</button>
       </div>
     </div>
   </div>
@@ -74,6 +75,17 @@
           <p class="eyebrow">Sitemap</p>
           <h2 id="sitemap-title">All pages</h2>
         </header>
+
+        <!-- Picture links: click a picture to open that page.
+             Put sitemap1.jpg to sitemap6.jpg in the images folder (800 x 600 px works best). -->
+        <ul class="sitemap-cards">
+          <li><a class="sitemap-card" href="index.html"><img src="images/sitemap1.jpg" alt="" width="800" height="600"><span>Home</span></a></li>
+          <li><a class="sitemap-card" href="biodata.html"><img src="images/sitemap2.jpg" alt="" width="800" height="600"><span>Biodata</span></a></li>
+          <li><a class="sitemap-card" href="education.html"><img src="images/sitemap3.jpg" alt="" width="800" height="600"><span>Education</span></a></li>
+          <li><a class="sitemap-card" href="experience.html"><img src="images/sitemap4.jpg" alt="" width="800" height="600"><span>Experience</span></a></li>
+          <li><a class="sitemap-card" href="family.html"><img src="images/sitemap5.jpg" alt="" width="800" height="600"><span>Family</span></a></li>
+          <li><a class="sitemap-card" href="gallery.html"><img src="images/sitemap6.jpg" alt="" width="800" height="600"><span>Gallery</span></a></li>
+        </ul>
 
         <!-- Simple site search: type to filter the list (js/script.js) -->
         <div class="sitemap-search">
